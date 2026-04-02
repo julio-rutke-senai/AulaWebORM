@@ -1,7 +1,6 @@
 package br.senai.model;
 
 import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 
 @Entity
@@ -10,21 +9,25 @@ public class Produto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "codigo")
     private Long codigo;
 
-    @Column(name = "descricao", nullable = false, length = 150)
+    @Column(nullable = false, length = 150)
     private String descricao;
 
-    @Column(name = "preco", nullable = false, precision = 10, scale = 2)
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal preco;
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 
     public Produto() {
     }
 
-    public Produto(String descricao, BigDecimal preco) {
+    public Produto(String descricao, BigDecimal preco, Categoria categoria) {
         this.descricao = descricao;
         this.preco = preco;
+        this.categoria = categoria;
     }
 
     public Long getCodigo() {
@@ -51,12 +54,21 @@ public class Produto {
         this.preco = preco;
     }
 
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
+
     @Override
     public String toString() {
         return "Produto{" +
                 "codigo=" + codigo +
                 ", descricao='" + descricao + '\'' +
                 ", preco=" + preco +
+                ", categoria=" + (categoria != null ? categoria.getNome() : null) +
                 '}';
     }
 }
